@@ -3,7 +3,7 @@
 Sitio estático de **TopStyle**, distribuidora oficial de **Question Professional** en Buenos Aires.
 Un único `index.html` con todo el CSS y JS embebidos. Sin dependencias, sin build, sin frameworks.
 
-WhatsApp configurado: **+54 9 11 2739-5984** (`5491127395984`).
+WhatsApp configurado: **+54 9 11 2652-0997** (`5491126520997`).
 
 ---
 

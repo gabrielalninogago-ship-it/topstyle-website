@@ -13,7 +13,7 @@ El proyecto es un **sitio web vidriera + catálogo + checkout por WhatsApp** —
 
 **Datos de contacto del negocio:**
 - Email: `topstyledistribuidora@gmail.com`
-- WhatsApp: `+54 9 11 2739 5984` (formato internacional `5491127395984`)
+- WhatsApp: `+54 9 11 2652 0997` (formato internacional `5491126520997`)
 
 ---
 
