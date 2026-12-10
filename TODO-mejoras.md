@@ -47,7 +47,7 @@ Anotado el 21/04/2026. Última actualización: 14/05/2026.
 - **Auditoría v2 aplicada en su totalidad**:
   - 22 fotos cambiadas (todas localizadas en `Desktop/topstyle/INTELLIGENT SERIES/` o `Desktop/INTELLIGENT SERIES/`).
   - 1 rename: `silver-acondicionador-960` → "Silver Acondicionador 160 ml".
-  - 8 productos desactivados (soft delete `active: false`): los 4 Theraphy Liss, silver-shampoo-960, qstyle-coolfix-gel, qstyle-oil-molecular-flex, ampollas-restauradoras.
+  - 4 productos desactivados (soft delete `active: false`): silver-shampoo-960, qstyle-coolfix-gel, qstyle-oil-molecular-flex, ampollas-restauradoras.
   - silver-shampoo-960 sacado del carrusel bestsellers (carrusel ahora con 7 productos).
   - is-keratin-lift-oleo reactivado con foto nueva.
   - Estado final: 71 totales, 57 activos, 14 desactivados.
@@ -69,7 +69,6 @@ Anotado el 21/04/2026. Última actualización: 14/05/2026.
 - **Auditoría visual aplicada en su totalidad**:
   - 7 productos QUITAR → desactivados (ocultos sin perder los datos).
   - 56/56 fotos del feedback localizadas en `Desktop/topstyle/INTELLIGENT SERIES/` (y carpetas adyacentes), copiadas a `assets/productos/oficiales-v2/` con nombres limpios y enlazadas en el `PRODUCTS` del index.
-  - 3 productos Theraphy Liss reactivados (estaban desactivados pero la auditoría pidió foto nueva).
   - Estado final: 71 productos totales, 64 activos, 7 desactivados.
 
 ### Sesión del 23/04/2026 (checkpoint B)
@@ -83,7 +82,7 @@ Anotado el 21/04/2026. Última actualización: 14/05/2026.
   - Respeta `prefers-reduced-motion` — si el usuario pidió menos animaciones, no auto-scrollea.
 - **5. Sidebar**: panel lateral desplegable a la izquierda.
   - Trigger vertical sobre el borde izquierdo que dice "Menú rápido".
-  - Al abrir: links a las 7 líneas Question (Coloration Full Plex, Lumiplex, Intelligent Series, Q Style, Acid Line, Theraphy Liss, Silver) + accesos rápidos (más vendidos, para quién, soy profesional, cómo comprar, contacto) + botón WhatsApp abajo.
+  - Al abrir: links a las 6 líneas Question (Coloration Full Plex, Lumiplex, Intelligent Series, Q Style, Acid Line, Silver) + accesos rápidos (más vendidos, para quién, soy profesional, cómo comprar, contacto) + botón WhatsApp abajo.
   - Al tocar una línea, filtra el catálogo por esa línea y cierra la sidebar.
   - Cierra con botón, backdrop o tecla Escape.
 - **6. Descuentos y fidelización**:

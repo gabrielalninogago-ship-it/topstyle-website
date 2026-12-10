@@ -247,7 +247,7 @@ cp _checkpoints/I/TODO-mejoras.md .
 | Línea Salón | 24 | 14 |
 | Línea Styling | 10 | 7 |
 
-**Desactivados (12):** permanente-1/2/3-naturales/tenidos/decolorados-300, neutralizante-900, shampoo-neutro-4900, shampoo-frecuente-4900, theraphy-liss-kit/shampoo-480/alisador-480/mascara-480, silver-shampoo-960, ampollas-restauradoras. _(qstyle-coolfix-gel y qstyle-oil-molecular-flex se activaron en el checkpoint S al llegar su precio oficial.)_
+**Desactivados (8):** permanente-1/2/3-naturales/tenidos/decolorados-300, neutralizante-900, shampoo-neutro-4900, shampoo-frecuente-4900, silver-shampoo-960, ampollas-restauradoras. _(qstyle-coolfix-gel y qstyle-oil-molecular-flex se activaron en el checkpoint S al llegar su precio oficial.)_
 
 **Bestsellers (7):** twelve-spray-210, is-keratin-lift-spray, is-lumiere-oleo, qstyle-curl-cream, qstyle-termic-protect, coloration-full-plex-60g, is-lumiere-ampollas.
 
@@ -321,7 +321,7 @@ cp _checkpoints/I/TODO-mejoras.md .
 
 ### Sesión del 19/08/2026 (checkpoint S — precios lista Question Julio 2026)
 
-- ✅ **Actualización de precios de los 97 productos** a la lista c/IVA de publicaciones Online de Question, julio 2026 (columna Sugerido). Match por `id` exacto. 85 productos al +5% general; 12 excepciones documentadas en el spec (Q-Style atrasados +10,25%, Finish Spray +22,5%, alineaciones a lista, y recalculo del kit Theraphy Liss como suma de sus 3 pasos).
+- ✅ **Actualización de precios de los 97 productos** a la lista c/IVA de publicaciones Online de Question, julio 2026 (columna Sugerido). Match por `id` exacto. 85 productos al +5% general; 12 excepciones documentadas en el spec (Q-Style atrasados +10,25%, Finish Spray +22,5% y alineaciones a lista).
 - ✅ **Activados `qstyle-coolfix-gel` (25.686) y `qstyle-oil-molecular-flex` (58.956)** — estaban en `price: 0 / active: false`. Imágenes verificadas (existen y cargan 200). ⚠️ `qstyle-oil-molecular.jpg` es de baja resolución (105×105) — reemplazar cuando haya foto oficial. Nombre del Oil corregido de "70 ml" → **"75 ml"** según lista oficial.
 - ✅ **`silver-acondicionador-960`**: baja intencional 62.136 → 26.476 (el producto real es el Acondicionador de 160 ml; el precio cargado era el del 960). `id` conservado a propósito (comentario legacy en el código) para no romper carritos guardados en localStorage.
 - ✅ **`lumiplex-activador-19vol-900`**: corregido 16.931 → 19.753 (valor de lista, alineado con 3/6/13 Vol). Ya existía en el catálogo; imagen propia y válida, no se tocó.

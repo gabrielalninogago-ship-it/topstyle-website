@@ -57,10 +57,6 @@ CODE_TO_ID = {
     '874': 'qstyle-finish-glow',
     '875': 'qstyle-hair-fix-mousse',
     '379': 'qstyle-volume-fix',
-    # Therapy Liss
-    '913': 'theraphy-liss-shampoo-480',
-    '914': 'theraphy-liss-alisador-480',
-    '915': 'theraphy-liss-mascara-480',
     # Silver
     '906': 'silver-shampoo-200',
     '908': 'silver-shampoo-960',

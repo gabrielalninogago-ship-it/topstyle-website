@@ -4087,7 +4087,7 @@
           Calidad <em>profesional</em> a tu alcance.
         </h1>
         <p class="hero__lead reveal reveal--delay-2">
-          Todo el catálogo <strong>Question Professional</strong> con stock permanente: Coloration Full Plex, Lumiplex, Intelligent Series, Q Style, Acid Line, Theraphy Liss y Silver. Para peluquerías, profesionales y para tu casa.
+          Todo el catálogo <strong>Question Professional</strong> con stock permanente: Coloration Full Plex, Lumiplex, Intelligent Series, Q Style, Acid Line y Silver. Para peluquerías, profesionales y para tu casa.
         </p>
         <div class="hero__ctas reveal reveal--delay-3">
           <a href="#productos" class="btn btn--primary">Ver catálogo</a>
@@ -4186,10 +4186,6 @@
           </button>
           <button class="line-chip" type="button" data-line="acid-line" data-filter="salon">
             <span class="line-chip__title">Acid Line</span>
-            <span class="line-chip__hint">Ver la línea →</span>
-          </button>
-          <button class="line-chip" type="button" data-line="theraphy" data-filter="salon">
-            <span class="line-chip__title">Theraphy Liss</span>
             <span class="line-chip__hint">Ver la línea →</span>
           </button>
           <button class="line-chip" type="button" data-line="silver" data-filter="salon">
@@ -4407,7 +4403,7 @@
             <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
           </svg>
           <h3 class="category__name">Línea Salón</h3>
-          <p class="category__meta">Twelve · Acid Line · Therapy Liss · Silver · Shampoos · Mascarillas · Permanentes</p>
+          <p class="category__meta">Twelve · Acid Line · Silver · Shampoos · Mascarillas</p>
         </a>
       </div>
     </div>
@@ -5077,10 +5073,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
           Acid Line
         </a>
-        <a class="sidebar__link" href="#productos" data-sidebar-line="Theraphy Liss">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
-          Theraphy Liss
-        </a>
         <a class="sidebar__link" href="#productos" data-sidebar-line="Silver">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg>
           Silver matizador
@@ -5663,51 +5655,6 @@
         badge: ''
       },
 
-      // ────────── THERAPHY LISS — KERATIN CONTROL ──────────
-      {
-        id: 'theraphy-liss-kit',
-        active: false,
-        brand: 'Question Professional',
-        name: 'Theraphy Liss — Kit Alisado Progresivo (3 pasos)',
-        description: 'Shampoo Pre-alisado + Alisador Progresivo + Máscara Re-hidratante. Alisado duradero con keratina termoactiva.',
-        category: 'tratamientos',
-        price: 160117,
-        image: 'assets/productos/oficiales-v2/theraphy-liss-kit.webp',
-        badge: 'Profesional'
-      },
-      {
-        id: 'theraphy-liss-shampoo-480',
-        active: false,
-        brand: 'Question Professional',
-        name: 'Theraphy Liss Shampoo Pre-Alisado 480 ml',
-        description: 'Limpia profundamente y prepara el cabello para el alisado.',
-        category: 'higiene',
-        price: 27977,
-        image: 'assets/productos/oficiales-v2/theraphy-liss-shampoo-480.png',
-        badge: ''
-      },
-      {
-        id: 'theraphy-liss-alisador-480',
-        active: false,
-        brand: 'Question Professional',
-        name: 'Theraphy Liss Alisador Progresivo 480 ml',
-        description: 'Reduce volumen con fórmula termoactiva enriquecida con keratina.',
-        category: 'tratamientos',
-        price: 104163,
-        image: 'assets/productos/oficiales-v2/theraphy-liss-alisador-480.png',
-        badge: ''
-      },
-      {
-        id: 'theraphy-liss-mascara-480',
-        active: false,
-        brand: 'Question Professional',
-        name: 'Theraphy Liss Máscara Re-hidratante 480 ml',
-        description: 'Nutre y reestructura el cabello post-alisado desde el córtex.',
-        category: 'tratamientos',
-        price: 27977,
-        image: 'assets/productos/oficiales-v2/theraphy-liss-mascara-480.png',
-        badge: ''
-      },
 
       // ────────── SHAMPOOS DE SALÓN ──────────
       {
@@ -6607,7 +6554,7 @@
                    'polvo-decolorante', 'mint-power-plex', 'white-power-plex'],
       intelligent: ['is-'],
       styling: ['qstyle-'],
-      salon: ['twelve-', 'acid-line-', 'theraphy-liss-', 'therapy-liss-',
+      salon: ['twelve-', 'acid-line-',
               'silver-', 'shampoo-', 'mascara-capilar', 'permanente-',
               'neutralizante-', 'locion-quitamanchas', 'ampollas-',
               'crema-enjuague'],
@@ -7165,7 +7112,7 @@
       });
     });
 
-    // Botones de líneas (Intelligent / Q Style / Acid / Theraphy / Silver)
+    // Botones de líneas (Intelligent / Q Style / Acid / Silver)
     // → filtran catálogo por línea (data-filter) y hacen scroll.
     $$('.line-chip[data-line]').forEach(btn => {
       btn.addEventListener('click', (e) => {

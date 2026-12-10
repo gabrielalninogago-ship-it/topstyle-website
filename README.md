@@ -35,7 +35,6 @@ topstyle/
         ├── silver-linea.jpg
         ├── mascara-capilar.jpg
         ├── acid-line.jpg
-        ├── theraphy-liss.jpg
         ├── qstyle-*.jpg          (10 productos Q Style)
         ├── is-*.jpg              (8 líneas Intelligent Series)
         └── presentacion-pg-*.jpg (21 páginas del catálogo oficial 2026)
@@ -89,7 +88,6 @@ Al día de hoy hay **73 productos** cargados, organizados en estas líneas:
 - Twelve — Tratamiento Sin Enjuague 210 ml
 - Máscara Capilar Línea Salón 1000 cc / 250 cc
 - Acid Line: Shampoo, Acondicionador, Máscara (480 / 500 ml)
-- Theraphy Liss — Kit Alisado Progresivo (3 pasos, todo 480 ml)
 
 **Shampoos de salón**
 
