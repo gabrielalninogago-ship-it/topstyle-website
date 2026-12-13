@@ -4949,7 +4949,7 @@
 
       <div class="footer__bottom">
         <span>© <span id="year"></span> TopStyle · Professional Hair Stylist Products. Todos los derechos reservados.</span>
-        <span>Buenos Aires, Argentina · <button type="button" class="cookie-prefs-link" id="cookiePrefs">Cookies</button></span>
+        <span>Buenos Aires, Argentina · <a href="/privacidad" class="cookie-prefs-link">Privacidad</a> · <button type="button" class="cookie-prefs-link" id="cookiePrefs">Cookies</button></span>
       </div>
     </div>
   </footer>
@@ -7633,12 +7633,19 @@
     // Meta ViewContent: una vez por producto y por carga de página.
     // content_ids = id del producto, igual al catálogo de Meta.
     const viewedProducts = new Set();
+    // Productos cuyo id en el catálogo de Meta es distinto al de la web.
+    // No cambiar los ids de la web: solo se traduce lo que se manda a Meta.
+    const META_CONTENT_ID = {
+      'mascara-capilar-post-color-250':  'salon-mascara-post-color-250',
+      'mascara-capilar-post-color-1000': 'salon-mascara-post-color-1000',
+      'crema-enjuague-900':              'salon-crema-enjuague-900'
+    };
     const trackViewContent = (productId) => {
       if (!window.tsTrack || viewedProducts.has(productId)) return;
       const p = PRODUCTS.find(x => x.id === productId);
       if (!p) return;
       viewedProducts.add(productId);
-      const params = { content_ids: [p.id], content_type: 'product', content_name: p.name, currency: 'ARS' };
+      const params = { content_ids: [META_CONTENT_ID[p.id] || p.id], content_type: 'product', content_name: p.name, currency: 'ARS' };
       if (p.price > 0) params.value = p.price;
       window.tsTrack('ViewContent', params);
     };
