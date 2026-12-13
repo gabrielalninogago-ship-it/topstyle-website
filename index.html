@@ -4066,6 +4066,46 @@
       /* Back-to-top: más arriba para no solaparse con el QR trigger */
       .back-to-top { bottom: 152px; }
     }
+    /* ================================================== */
+    /*  AVISO DE COOKIES (pixel de Meta solo con consentimiento) */
+    /* ================================================== */
+    .cookie-bar {
+      position: fixed;
+      left: 16px; right: 16px; bottom: 16px;
+      z-index: 180;
+      max-width: 560px;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .cookie-bar.is-visible { display: flex; }
+    .cookie-bar p { margin: 0; color: var(--text-secondary); }
+    .cookie-bar__actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .cookie-bar__btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-primary);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cookie-bar__btn--ok { background: var(--gold-hi); border-color: var(--gold-hi); color: var(--text-on-light); }
+    .cookie-prefs-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline; cursor: pointer; }
+    @media (min-width: 640px) {
+      .cookie-bar { flex-direction: row; align-items: center; }
+      .cookie-bar__actions { flex-shrink: 0; }
+    }
   </style>
 </head>
 <body>
@@ -4909,7 +4949,7 @@
 
       <div class="footer__bottom">
         <span>© <span id="year"></span> TopStyle · Professional Hair Stylist Products. Todos los derechos reservados.</span>
-        <span>Buenos Aires, Argentina</span>
+        <span>Buenos Aires, Argentina · <button type="button" class="cookie-prefs-link" id="cookiePrefs">Cookies</button></span>
       </div>
     </div>
   </footer>
@@ -6174,7 +6214,7 @@
         id: 'is-keratin-lift-spray',
         active: true,
         brand: 'Question Professional',
-        name: 'Keratin Lift Spray 200 ml',
+        name: 'Keratin Lift Spray 210 ml',
         description: 'Envase vaporizador. Aporta cuerpo, definición, elasticidad y brillo al cabello.',
         category: 'tratamientos',
         price: 36989,
@@ -7590,9 +7630,26 @@
     window.addToCart = addToCart;
 
     // Delegación: + Al carrito, stepper de cantidad, eliminar
+    // Meta ViewContent: una vez por producto y por carga de página.
+    // content_ids = id del producto, igual al catálogo de Meta.
+    const viewedProducts = new Set();
+    const trackViewContent = (productId) => {
+      if (!window.tsTrack || viewedProducts.has(productId)) return;
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      viewedProducts.add(productId);
+      const params = { content_ids: [p.id], content_type: 'product', content_name: p.name, currency: 'ARS' };
+      if (p.price > 0) params.value = p.price;
+      window.tsTrack('ViewContent', params);
+    };
+
     productsGrid.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-add]');
-      if (!btn) return;
+      if (!btn) {
+        const card = e.target.closest('.product[data-id]');
+        if (card) trackViewContent(card.dataset.id);
+        return;
+      }
       addToCart(btn.dataset.add);
     });
 
@@ -7777,6 +7834,7 @@
       const p = PRODUCTS.find(x => x.id === productId);
       if (!p) return;
       colorPickerCtx = { productId, ...cfg, product: p };
+      trackViewContent(productId);
       colorPickerMode = 'multi';
       colorSelected = [];
       colorActiveFamily = 'all';
@@ -8538,6 +8596,7 @@
             el.classList.add('is-open');
             dot.setAttribute('aria-expanded','true');
             openPin = el;
+            pin.prods.forEach(trackViewContent);
           };
           const closeThis = () => {
             el.classList.remove('is-open');
@@ -8896,6 +8955,62 @@
         applyReveal(grid);
       }
     }
+  })();
+  </script>
+  <!-- ==================================================== -->
+  <!--  AVISO DE COOKIES + PIXEL DE META (ID 1195262163062254) -->
+  <!--  El pixel carga SOLO si la persona acepta.              -->
+  <!-- ==================================================== -->
+  <div class="cookie-bar" id="cookieBar" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+    <p>Usamos cookies de Meta (Facebook e Instagram) para medir las visitas y mostrarte anuncios relevantes. ¿Las aceptás?</p>
+    <div class="cookie-bar__actions">
+      <button type="button" class="cookie-bar__btn" id="cookieNo">Rechazar</button>
+      <button type="button" class="cookie-bar__btn cookie-bar__btn--ok" id="cookieOk">Aceptar</button>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var KEY = 'topstyle_cookies';          // 'granted' | 'denied'
+    var PIXEL_ID = '1195262163062254';
+    var bar = document.getElementById('cookieBar');
+
+    var getConsent = function(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } };
+    var setConsent = function(v){ try { localStorage.setItem(KEY, v); } catch(e){} };
+
+    var loadPixel = function(){
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', PIXEL_ID);
+      fbq('track', 'PageView');
+    };
+
+    // Eventos del sitio: si no hay consentimiento, no se manda nada.
+    window.tsTrack = function(eventName, params){
+      if (getConsent() !== 'granted' || !window.fbq) return;
+      fbq('track', eventName, params || {});
+    };
+
+    var show = function(){ bar.classList.add('is-visible'); };
+    var hide = function(){ bar.classList.remove('is-visible'); };
+
+    document.getElementById('cookieOk').addEventListener('click', function(){
+      setConsent('granted'); hide(); loadPixel();
+    });
+    document.getElementById('cookieNo').addEventListener('click', function(){
+      var wasGranted = getConsent() === 'granted';
+      setConsent('denied'); hide();
+      if (wasGranted) location.reload();   // descarga el pixel ya cargado
+    });
+    var prefs = document.getElementById('cookiePrefs');
+    if (prefs) prefs.addEventListener('click', show);
+
+    var c = getConsent();
+    if (c === 'granted') loadPixel();
+    else if (c !== 'denied') show();
   })();
   </script>
 
