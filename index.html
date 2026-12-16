@@ -113,6 +113,7 @@
       /* Layout */
       --container: 1240px;
       --nav-height: 84px;
+      --ship-bar-h: 34px;
 
       /* Transiciones */
       --t-fast: 150ms ease;
@@ -198,12 +199,61 @@
       filter: saturate(1.1);
     }
 
+
+    /* ================================================== */
+    /*  ENVÍO GRATIS — barra superior, nota en producto,   */
+    /*  progreso en carrito y resumen del pedido           */
+    /* ================================================== */
+    .ship-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--ship-bar-h);
+      z-index: 101;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 12px;
+      background: #170f1e;
+      color: #f4dcb5;
+      font-size: 13px; font-weight: 600; letter-spacing: .02em;
+      text-decoration: none; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      border-bottom: 1px solid rgba(232, 200, 154, .25);
+    }
+    .ship-bar:hover { color: #fff; }
+    .ship-pricebox { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ship-note {
+      font-size: 11px; line-height: 1.3; font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .ship-progress { margin: var(--space-2) 0 var(--space-1); }
+    .ship-progress__bar {
+      height: 6px; border-radius: var(--radius-full);
+      background: var(--border-subtle); overflow: hidden;
+    }
+    .ship-progress__fill {
+      display: block; height: 100%; width: 0;
+      background: var(--gradient-beauty);
+      border-radius: inherit;
+      transition: width var(--t);
+    }
+    .ship-progress.is-free .ship-progress__fill { background: var(--whatsapp); }
+    .ship-progress__msg { margin: 6px 0 0; font-size: 12.5px; color: var(--text-primary); font-weight: 500; }
+    .order-summary {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    .order-summary__title { margin: 0 0 var(--space-2); font-weight: 600; font-size: 14px; color: var(--text-primary); }
+    .order-summary .cart-summary-row:last-child { margin-bottom: 0; }
+    .order-summary__ship-value { text-align: right; max-width: 65%; }
+    .order-summary__ship-value.is-free { color: var(--whatsapp-dark); font-weight: 600; }
+
     /* ================================================== */
     /*  RESET BÁSICO                                       */
     /* ================================================== */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; overflow-x: hidden; }
-    section[id] { scroll-margin-top: 92px; }
+    section[id] { scroll-margin-top: calc(92px + var(--ship-bar-h)); }
     #publicos  { padding-top: var(--space-2); }
     #productos { padding-top: var(--space-2); }
     body {
@@ -367,7 +417,7 @@
     /* ================================================== */
     .nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: var(--ship-bar-h); left: 0; right: 0;
       height: var(--nav-height);
       z-index: 100;
       background: rgba(23, 15, 30, 0.80);
@@ -413,6 +463,8 @@
       gap: var(--space-8);
     }
     @media (min-width: 960px) { .nav__links { display: flex; } }
+    /* Con el link Envíos, el menú no entraba en notebooks: gap más corto hasta 1500px */
+    @media (min-width: 960px) and (max-width: 1499px) { .nav__links { gap: 18px; } }
     .nav__link {
       font-size: 14px;
       font-weight: 500;
@@ -632,7 +684,7 @@
     /* Menú mobile */
     .nav__mobile {
       position: fixed;
-      top: var(--nav-height);
+      top: calc(var(--nav-height) + var(--ship-bar-h));
       left: 0; right: 0;
       bottom: 0;
       /* Fondo 100% opaco: si --bg-primary llegara a ser translúcido,
@@ -691,7 +743,7 @@
       min-height: calc(100vh - var(--nav-height));
       display: flex;
       align-items: flex-start;
-      padding: calc(var(--nav-height) + var(--space-6)) 0 var(--space-16);
+      padding: calc(var(--nav-height) + var(--ship-bar-h) + var(--space-6)) 0 var(--space-16);
       overflow: hidden;
       background:
         radial-gradient(1200px 600px at 85% 10%, rgba(234, 158, 196, 0.14), transparent 60%),
@@ -1684,7 +1736,7 @@
     }
     @media (min-width: 960px) { .order__inner { grid-template-columns: 1fr 1.2fr; gap: var(--space-16); align-items: start; } }
 
-    .order__content { position: sticky; top: calc(var(--nav-height) + var(--space-6)); }
+    .order__content { position: sticky; top: calc(var(--nav-height) + var(--ship-bar-h) + var(--space-6)); }
     .order__features {
       display: flex;
       flex-direction: column;
@@ -4113,6 +4165,8 @@
   <!-- ================================================= -->
   <!--  NAVBAR                                            -->
   <!-- ================================================= -->
+  <a class="ship-bar" id="shipBar" href="/envios"><span>🚚 Envío gratis en compras desde <span data-ship-threshold>$100.000</span></span></a>
+
   <header class="nav" id="nav">
     <div class="container nav__inner">
       <a href="#home" class="nav__brand" aria-label="TopStyle — Inicio">
@@ -4126,6 +4180,7 @@
         <a class="nav__link" href="#categorias">Categorías</a>
         <a class="nav__link" href="#productos">Productos</a>
         <a class="nav__link" href="#como-comprar">Cómo comprar</a>
+        <a class="nav__link" href="/envios">Envíos</a>
         <a class="nav__link" href="#contacto">Contacto</a>
       </nav>
 
@@ -4196,6 +4251,7 @@
     <a href="#categorias">Categorías</a>
     <a href="#productos">Productos</a>
     <a href="#como-comprar">Cómo comprar</a>
+    <a href="/envios">Envíos</a>
     <a href="#contacto">Contacto</a>
     <a href="#pedido" class="btn btn--primary btn--block" style="margin-top: 16px;">Hacer pedido</a>
   </div>
@@ -4827,6 +4883,25 @@
             <textarea class="form__textarea" id="f-notas" name="notas" placeholder="Dudas, horarios preferidos, forma de pago..."></textarea>
           </div>
 
+          <div class="order-summary" id="orderSummary" hidden>
+            <p class="order-summary__title">Resumen de tu pedido</p>
+            <div class="cart-summary-row">
+              <span>Subtotal (<span id="orderSummaryCount">0</span> ítems)</span>
+              <span id="orderSummarySubtotal">$ 0</span>
+            </div>
+            <div class="cart-summary-row cart-summary-row--discount" id="orderSummaryDiscountRow" hidden>
+              <span>Descuento <span id="orderSummaryDiscountLabel"></span></span>
+              <span id="orderSummaryDiscount">− $ 0</span>
+            </div>
+            <div class="cart-summary-row cart-summary-row--total">
+              <span>Total estimado</span>
+              <strong id="orderSummaryTotal">$ 0</strong>
+            </div>
+            <div class="cart-summary-row">
+              <span>Envío</span>
+              <span class="order-summary__ship-value" id="orderSummaryShip">—</span>
+            </div>
+          </div>
           <button type="submit" class="btn btn--wa btn--block">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
@@ -4922,6 +4997,7 @@
             <li><a href="#categorias">Categorías</a></li>
             <li><a href="#productos">Productos</a></li>
             <li><a href="#como-comprar">Cómo comprar</a></li>
+            <li><a href="/envios">Envíos</a></li>
           </ul>
         </div>
 
@@ -5058,8 +5134,12 @@
         <span>Total estimado</span>
         <strong id="cartSummaryTotal">$ 0</strong>
       </div>
+      <div class="ship-progress" id="shipProgress" hidden>
+        <div class="ship-progress__bar" role="progressbar" aria-label="Progreso hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" id="shipProgressBar"><span class="ship-progress__fill" id="shipProgressFill"></span></div>
+        <p class="ship-progress__msg" id="shipProgressMsg" aria-live="polite"></p>
+      </div>
       <p class="cart-note">
-        Los precios finales, stock y condiciones de pago se confirman por WhatsApp. El envío se cotiza según zona.
+        Los precios finales, stock y condiciones de pago se confirman por WhatsApp. <a href="/envios">Ver envíos</a>.
       </p>
       <div class="cart-drawer__actions">
         <button class="btn btn--wa btn--block" id="cartCheckout">
@@ -6601,6 +6681,15 @@
         minimumFractionDigits: 0, maximumFractionDigits: 0
       }).format(num);
     };
+
+    // ---------- ENVÍO GRATIS ----------
+    // Umbral editable desde admin.html → exporta /envio.json → se sube al repo.
+    // Este valor es solo el respaldo si /envio.json no carga.
+    const SHIP = { threshold: 100000 };
+    const formatShipMoney = (n) => '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
+    const shipNoteHtml = (p) => p && p.price > 0
+      ? `<span class="ship-note">Envío gratis desde <span data-ship-threshold>${formatShipMoney(SHIP.threshold)}</span></span>`
+      : '';
     const badgeKind = (label) => {
       const t = String(label || '').toLowerCase();
       if (t.includes('top') || t.includes('vent') || t.includes('best')) return 'bestseller';
@@ -6800,7 +6889,7 @@
               <h3 class="product__name">${escapeHtml(p.name)}</h3>
               <p class="product__desc">${escapeHtml(p.description || '')}</p>
               <div class="product__footer">
-                <span class="product__price">${priceHtml}</span>
+                <div class="ship-pricebox"><span class="product__price">${priceHtml}</span>${shipNoteHtml(p)}</div>
                 <button class="product__add" data-add="${escapeHtml(p.id)}" aria-label="Sumar ${escapeHtml(p.name)} al carrito">+ Al carrito</button>
               </div>
             </div>
@@ -6977,7 +7066,7 @@
               <h3 class="bestseller-card__name">${escapeHtml(p.name)}</h3>
               <p class="bestseller-card__desc">${escapeHtml(p.description).slice(0, 110)}${p.description.length > 110 ? '…' : ''}</p>
               <div class="bestseller-card__foot">
-                <span class="bestseller-card__price">${priceHtml}</span>
+                <div class="ship-pricebox"><span class="bestseller-card__price">${priceHtml}</span>${shipNoteHtml(p)}</div>
                 <button class="bestseller-card__cta" type="button" data-add="${p.id}">
                   ${cartIcon} Agregar
                 </button>
@@ -7172,7 +7261,7 @@
             <div class="line-strip-card__body">
               <h4 class="line-strip-card__name">${escapeHtml(p.name)}</h4>
               <div class="line-strip-card__foot">
-                <span class="line-strip-card__price">${priceHtml}</span>
+                <div class="ship-pricebox"><span class="line-strip-card__price">${priceHtml}</span>${shipNoteHtml(p)}</div>
                 <button class="line-strip-card__add" type="button" data-add="${p.id}" aria-label="Agregar ${escapeHtml(p.name)}">
                   ${cartIconSvgMini}
                 </button>
@@ -7427,6 +7516,18 @@
         }
       } catch(e) {}
     })();
+    // Fetch envio.json — umbral de envío gratis (editable desde admin.html)
+    (async () => {
+      try {
+        const cfg = await fetch('/envio.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null);
+        const n = Number(cfg?.envioGratisDesde);
+        if (Number.isFinite(n) && n > 0) {
+          SHIP.threshold = n;
+          $$('[data-ship-threshold]').forEach(el => { el.textContent = formatShipMoney(n); });
+          if (typeof renderCart === 'function') renderCart();
+        }
+      } catch(e) {}
+    })();
     const COUPON_STORAGE_KEY = 'topstyle_active_coupon';
     const FIRST_VISIT_KEY = 'topstyle_first_visit_at';
 
@@ -7483,6 +7584,49 @@
       return 0;
     };
 
+    // Envío: total = subtotal con el cupón ya descontado
+    const shipTotal = () => Math.max(0, CART.subtotal() - computeDiscount());
+    const isFreeShipping = () => CART.hasPrices() && shipTotal() >= SHIP.threshold;
+    const SHIP_TEXT_FREE = 'Gratis';
+    const SHIP_TEXT_PAID = 'A cargo del cliente — te contactamos para coordinar';
+
+    const renderShipping = () => {
+      const priced = CART.items.length > 0 && CART.hasPrices();
+      const total = shipTotal();
+      const free = priced && total >= SHIP.threshold;
+
+      const box = $('#shipProgress');
+      if (box) {
+        box.hidden = !priced;
+        if (priced) {
+          const pct = Math.min(100, Math.round(total / SHIP.threshold * 100));
+          $('#shipProgressFill').style.width = pct + '%';
+          $('#shipProgressBar').setAttribute('aria-valuenow', String(pct));
+          box.classList.toggle('is-free', free);
+          $('#shipProgressMsg').textContent = free
+            ? '✅ ¡Tenés envío gratis!'
+            : `Te faltan ${formatShipMoney(SHIP.threshold - total)} para tener el envío gratis`;
+        }
+      }
+
+      const sum = $('#orderSummary');
+      if (sum) {
+        sum.hidden = !priced;
+        if (priced) {
+          const discount = computeDiscount();
+          $('#orderSummaryCount').textContent = CART.count();
+          $('#orderSummarySubtotal').textContent = formatMoney(CART.subtotal());
+          $('#orderSummaryDiscountRow').hidden = !(discount > 0);
+          $('#orderSummaryDiscountLabel').textContent = ACTIVE_COUPON ? `(${ACTIVE_COUPON.code})` : '';
+          $('#orderSummaryDiscount').textContent = '− ' + formatMoney(discount);
+          $('#orderSummaryTotal').textContent = formatMoney(total);
+          const shipEl = $('#orderSummaryShip');
+          shipEl.textContent = free ? SHIP_TEXT_FREE : SHIP_TEXT_PAID;
+          shipEl.classList.toggle('is-free', free);
+        }
+      }
+    };
+
     // Referencias DOM del cupón
     const cartCoupon = $('#cartCoupon');
     const couponToggle = $('#couponToggle');
@@ -7525,6 +7669,7 @@
       cartItemsEl.style.display = isEmpty ? 'none' : '';
       cartFoot.hidden = isEmpty;
 
+      renderShipping();
       if (isEmpty) { cartItemsEl.innerHTML = ''; return; }
 
       cartItemsEl.innerHTML = CART.items.map(item => {
@@ -8264,6 +8409,9 @@
       if (extraData.notas) {
         lines.push('', '*Observaciones:*', extraData.notas);
       }
+      if (CART.items.length && CART.hasPrices()) {
+        lines.push('', `*Envío:* ${isFreeShipping() ? 'Gratis' : 'A cargo del cliente (a coordinar)'}`);
+      }
 
       const msg = encodeURIComponent(lines.join('\n'));
       const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
@@ -8897,7 +9045,7 @@
               <p class="product__brand">${escapeHtml(p.brand)}</p>
               <h3 class="product__name">${escapeHtml(p.name)}</h3>
               <div class="product__footer">
-                <span class="product__price">${priceHtml}</span>
+                <div class="ship-pricebox"><span class="product__price">${priceHtml}</span>${shipNoteHtml(p)}</div>
                 ${addBtn}
               </div>
             </div>`;

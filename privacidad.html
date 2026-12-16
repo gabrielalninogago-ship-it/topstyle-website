@@ -49,9 +49,17 @@
     a { color: var(--accent); }
     footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--muted); }
     @media (min-width: 640px) { article { padding: 40px 44px; } h1 { font-size: 36px; } }
+    .ship-bar {
+      display: block; padding: 8px 12px; text-align: center;
+      background: #170f1e; color: #f4dcb5; font-size: 13px; font-weight: 600;
+      letter-spacing: .02em; text-decoration: none;
+      border-bottom: 1px solid rgba(232, 200, 154, .25);
+    }
+    .ship-bar:hover { color: #fff; }
   </style>
 </head>
 <body>
+  <a class="ship-bar" href="/envios">🚚 Envío gratis en compras desde <span data-ship-threshold>$100.000</span></a>
   <div class="wrap">
     <a class="back" href="/"><img src="/assets/logos/topstyle-logo-mark.png" alt="" /> Volver a TopStyle</a>
 
@@ -90,7 +98,16 @@
       <p>La Ley 25.326 de Protección de los Datos Personales te da derecho a acceder a tus datos, corregirlos y pedir su supresión. La Agencia de Acceso a la Información Pública es la autoridad que recibe reclamos sobre esta ley.</p>
     </article>
 
-    <footer>© 2026 TopStyle · Buenos Aires, Argentina · <a href="/">topstyle.com.ar</a></footer>
+    <footer>© 2026 TopStyle · Buenos Aires, Argentina · <a href="/">topstyle.com.ar</a> · <a href="/envios">Envíos</a></footer>
   </div>
+  <script>
+    // Umbral de envío gratis: /envio.json (editable desde admin.html)
+    fetch('/envio.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      var n = Number(c && c.envioGratisDesde);
+      if (!isFinite(n) || n <= 0) return;
+      var t = '$' + Math.round(n).toLocaleString('es-AR');
+      document.querySelectorAll('[data-ship-threshold]').forEach(function (el) { el.textContent = t; });
+    }).catch(function () {});
+  </script>
 </body>
 </html>

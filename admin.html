@@ -836,6 +836,26 @@
 
   <hr class="divider" style="margin: 48px 0 40px;">
 
+  <!-- ENVÍO GRATIS -->
+  <div class="section-head">
+    <h2>Envío gratis</h2>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px;">
+    <div style="min-width:220px;">
+      <label class="form-label" for="fShipThreshold">Envío gratis desde ($, con cupón descontado)</label>
+      <input class="form-input" type="number" id="fShipThreshold" min="1" step="1000" inputmode="numeric" />
+    </div>
+    <button class="btn btn-outline" id="btnExportShip">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Exportar envio.json
+    </button>
+  </div>
+  <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">
+    Cambiá el monto, exportá <code style="font-family:'JetBrains Mono',monospace;font-size:.78rem;">envio.json</code> y reemplazá el archivo en el repo. La barra de arriba, las tarjetas, el carrito, el resumen del pedido y la página Envíos toman el monto nuevo solos.
+  </p>
+
+  <hr class="divider" style="margin: 48px 0 40px;">
+
   <!-- BANNERS SECTION -->
   <div class="banner-toolbar">
     <div class="banner-toolbar__left">
@@ -1858,6 +1878,27 @@ renderBannerGrid();
 $('btnNewBanner').addEventListener('click', openNewBanner);
 $('btnExportBanners').addEventListener('click', exportBanners);
 $('btnExportCoupons').addEventListener('click', exportCoupons);
+
+// ---------- ENVÍO GRATIS ----------
+(function () {
+  const input = $('fShipThreshold');
+  input.value = 100000;
+  fetch('/envio.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(c => {
+    const n = Number(c && c.envioGratisDesde);
+    if (Number.isFinite(n) && n > 0) input.value = n;
+  }).catch(() => {});
+  $('btnExportShip').addEventListener('click', () => {
+    const n = Math.round(Number(input.value));
+    if (!Number.isFinite(n) || n <= 0) { showToast('Poné un monto mayor a 0', 'err'); return; }
+    const blob = new Blob([JSON.stringify({ envioGratisDesde: n }, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'envio.json';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    showToast('envio.json descargado — subilo al repo', 'ok');
+  });
+})();
 $('bannerModalClose').addEventListener('click', closeBannerModal);
 $('btnCancelBanner').addEventListener('click', closeBannerModal);
 $('btnSaveBanner').addEventListener('click', saveBannerForm);

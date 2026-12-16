@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Envíos · TopStyle</title>
+  <meta name="description" content="Envíos de TopStyle: gratis en compras desde $100.000, con el descuento de cupones incluido. Despachamos por correo a todo el país." />
+  <link rel="canonical" href="https://topstyle.com.ar/envios" />
+  <link rel="icon" type="image/png" href="/assets/logos/topstyle-logo-mark.png" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('topstyle_theme') === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf6fa; --card: #ffffff; --text: #170f1e; --muted: #5f4a62;
+      --border: #ecd6e4; --accent: #b8883f;
+    }
+    [data-theme="dark"] {
+      --bg: #170f1e; --card: #23162e; --text: #f8eef5; --muted: #d4bed0;
+      --border: #422a54; --accent: #e8c89a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px; line-height: 1.65;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    .back { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+    .back img { width: 40px; height: 40px; border-radius: 8px; }
+    article {
+      margin-top: 28px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 24px;
+    }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: .02em; }
+    h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; margin: 32px 0 8px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    p, li { color: var(--text); }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); }
+    footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--muted); }
+    @media (min-width: 640px) { article { padding: 40px 44px; } h1 { font-size: 36px; } }
+    .ship-bar {
+      display: block; padding: 8px 12px; text-align: center;
+      background: #170f1e; color: #f4dcb5; font-size: 13px; font-weight: 600;
+      letter-spacing: .02em; text-decoration: none;
+      border-bottom: 1px solid rgba(232, 200, 154, .25);
+    }
+    .ship-bar:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <a class="ship-bar" href="/envios">🚚 Envío gratis en compras desde <span data-ship-threshold>$100.000</span></a>
+  <div class="wrap">
+    <a class="back" href="/"><img src="/assets/logos/topstyle-logo-mark.png" alt="" /> Volver a TopStyle</a>
+
+    <article>
+      <h1>Envíos</h1>
+      <ul>
+        <li>Gratis en compras desde <span data-ship-threshold>$100.000</span>, con el descuento de cupones incluido.</li>
+        <li>En compras menores, el envío corre por cuenta del cliente. Después de tu pedido te contactamos por WhatsApp para coordinar la forma y el costo.</li>
+        <li>Despachamos por correo a todo el país.</li>
+      </ul>
+    </article>
+
+    <footer>© 2026 TopStyle · Buenos Aires, Argentina · <a href="/">topstyle.com.ar</a> · <a href="/privacidad">Privacidad</a></footer>
+  </div>
+  <script>
+    // Umbral de envío gratis: /envio.json (editable desde admin.html)
+    fetch('/envio.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+      var n = Number(c && c.envioGratisDesde);
+      if (!isFinite(n) || n <= 0) return;
+      var t = '$' + Math.round(n).toLocaleString('es-AR');
+      document.querySelectorAll('[data-ship-threshold]').forEach(function (el) { el.textContent = t; });
+    }).catch(function () {});
+  </script>
+</body>
+</html>
