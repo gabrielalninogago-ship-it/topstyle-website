@@ -5,7 +5,10 @@
     "tipo": "campaña",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "link", "destino": "#productos" },
+    "accion": {
+      "tipo": "link",
+      "destino": "#productos"
+    },
     "zona": "carrusel",
     "orden": 1,
     "activo": true
@@ -16,7 +19,10 @@
     "tipo": "campaña",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "link", "destino": "#productos" },
+    "accion": {
+      "tipo": "link",
+      "destino": "#productos"
+    },
     "zona": "carrusel",
     "orden": 2,
     "activo": true
@@ -27,7 +33,10 @@
     "tipo": "campaña",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "link", "destino": "#ir-promo" },
+    "accion": {
+      "tipo": "link",
+      "destino": "#ir-promo"
+    },
     "zona": "carrusel",
     "orden": 3,
     "activo": true
@@ -38,7 +47,10 @@
     "tipo": "campaña",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "link", "destino": "#productos" },
+    "accion": {
+      "tipo": "link",
+      "destino": "#productos"
+    },
     "zona": "carrusel",
     "orden": 4,
     "activo": true
@@ -49,7 +61,10 @@
     "tipo": "campaña",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "link", "destino": "#categorias" },
+    "accion": {
+      "tipo": "link",
+      "destino": "#categorias"
+    },
     "zona": "carrusel",
     "orden": 5,
     "activo": true
@@ -60,7 +75,10 @@
     "tipo": "campaña",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "link", "destino": "#productos" },
+    "accion": {
+      "tipo": "link",
+      "destino": "#productos"
+    },
     "zona": "carrusel",
     "orden": 6,
     "activo": true
@@ -71,10 +89,13 @@
     "tipo": "cupon",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "cupon", "codigo": "MAMA40OFF" },
+    "accion": {
+      "tipo": "cupon",
+      "codigo": "MAMA40OFF"
+    },
     "zona": "franja-cupon",
     "orden": 1,
-    "activo": true
+    "activo": false
   },
   {
     "id": "b7",
@@ -82,9 +103,26 @@
     "tipo": "cupon",
     "titulo": "",
     "subtitulo": "",
-    "accion": { "tipo": "cupon", "codigo": "LANZA35OFF" },
+    "accion": {
+      "tipo": "cupon",
+      "codigo": "LANZA35OFF"
+    },
     "zona": "franja-cupon",
     "orden": 2,
+    "activo": false
+  },
+  {
+    "id": "b10",
+    "imagen": "",
+    "tipo": "cupon",
+    "titulo": "FINDE25 · 25% OFF + regalo sorpresa",
+    "subtitulo": "Viernes, sábado y domingo. Regalo en compras desde $150.000.",
+    "accion": {
+      "tipo": "cupon",
+      "codigo": "FINDE25"
+    },
+    "zona": "franja-cupon",
+    "orden": 1,
     "activo": true
   }
 ]

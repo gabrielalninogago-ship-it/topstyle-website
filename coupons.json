@@ -1,5 +1,27 @@
 [
   {
+    "code": "FINDE25",
+    "label": "Promo fin de semana",
+    "type": "percent",
+    "value": 25,
+    "minSubtotal": 0,
+    "expiryType": "none",
+    "expiresRel": null,
+    "expiresAt": null,
+    "validFrom": null,
+    "active": true,
+    "lineas": [],
+    "dias": [
+      5,
+      6,
+      0
+    ],
+    "regalo": {
+      "texto": "un regalo sorpresa",
+      "desde": 150000
+    }
+  },
+  {
     "code": "LANZA35OFF",
     "label": "Bienvenida Lanzamiento",
     "type": "percent",
@@ -9,7 +31,7 @@
     "expiresRel": null,
     "expiresAt": null,
     "validFrom": null,
-    "active": true,
+    "active": false,
     "lineas": []
   },
   {
@@ -61,7 +83,9 @@
     "expiresRel": null,
     "expiresAt": null,
     "validFrom": null,
-    "active": true,
-    "lineas": ["intelligent"]
+    "active": false,
+    "lineas": [
+      "intelligent"
+    ]
   }
 ]

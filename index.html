@@ -237,6 +237,8 @@
     }
     .ship-progress.is-free .ship-progress__fill { background: var(--whatsapp); }
     .ship-progress__msg { margin: 6px 0 0; font-size: 12.5px; color: var(--text-primary); font-weight: 500; }
+    .cart-gift { margin: 6px 0 var(--space-1); font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+    .cart-gift.is-earned { color: #7bd389; }
     .order-summary {
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
@@ -5052,7 +5054,7 @@
   <div class="welcome-pill" id="welcomePill" role="dialog" aria-label="Cupón de bienvenida pendiente">
     <button type="button" class="welcome-pill__body" id="welcomePillBody" aria-label="Ver mi cupón de bienvenida">
       <span class="welcome-pill__icon" aria-hidden="true">🎁</span>
-      <span>Tenés <strong>35% off</strong> esperándote</span>
+      <span>Este finde: <strong>25% off + regalo</strong></span>
     </button>
     <button type="button" class="welcome-pill__close" id="welcomePillClose" aria-label="Descartar cupón">×</button>
   </div>
@@ -5138,6 +5140,7 @@
         <div class="ship-progress__bar" role="progressbar" aria-label="Progreso hacia el envío gratis" aria-valuemin="0" aria-valuemax="100" id="shipProgressBar"><span class="ship-progress__fill" id="shipProgressFill"></span></div>
         <p class="ship-progress__msg" id="shipProgressMsg" aria-live="polite"></p>
       </div>
+      <p class="cart-gift" id="cartGift" aria-live="polite" hidden></p>
       <p class="cart-note">
         Los precios finales, stock y condiciones de pago se confirman por WhatsApp. <a href="/envios">Ver envíos</a>.
       </p>
@@ -5219,17 +5222,17 @@
           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
-      <p class="welcome-modal__eyebrow">Bienvenida a TopStyle</p>
-      <h3 class="welcome-modal__title" id="welcomeTitle">35% OFF en tu <em>primera compra</em></h3>
+      <p class="welcome-modal__eyebrow">Promo de fin de semana</p>
+      <h3 class="welcome-modal__title" id="welcomeTitle">25% OFF + <em>regalo sorpresa</em></h3>
       <p class="welcome-modal__lead">
-        Usá este código al finalizar tu pedido. Válido en todo el catálogo Question Professional.
+        Viernes, sábado y domingo, en todo el catálogo Question Professional. En compras desde <span data-gift-desde>$ 150.000</span> te llevás un regalo sorpresa.
       </p>
       <div class="welcome-modal__code">
-        <div class="welcome-modal__code-value" id="welcomeCodeValue">LANZA35OFF</div>
+        <div class="welcome-modal__code-value" id="welcomeCodeValue">FINDE25</div>
         <button class="welcome-modal__copy" id="welcomeCopy" type="button">Copiar</button>
       </div>
       <p class="welcome-modal__note">
-        Ingresá el código en tu carrito para aplicar el descuento. No acumulable con otras promos.
+        Ingresá el código en tu carrito. Vale de viernes a domingo. No acumulable con otras promos.
       </p>
       <div class="welcome-modal__cta">
         <button class="btn btn--primary btn--block" id="welcomeContinue" type="button">Ver catálogo</button>
@@ -7486,13 +7489,15 @@
         minSubtotal: 50000,
         expiresRel: null,
       },
-      'LANZA35OFF': {
-        code: 'LANZA35OFF',
-        label: 'Bienvenida Lanzamiento',
+      'FINDE25': {
+        code: 'FINDE25',
+        label: 'Promo fin de semana',
         type: 'percent',
-        value: 35,
+        value: 25,
         minSubtotal: 0,
         expiresRel: null,
+        dias: [5, 6, 0],
+        regalo: { texto: 'un regalo sorpresa', desde: 150000 },
       },
       'WENDY50OFF': {
         code: 'WENDY50OFF',
@@ -7513,6 +7518,11 @@
         const list = await fetch('/coupons.json').then(r => r.ok ? r.json() : null);
         if (Array.isArray(list)) {
           list.forEach(c => { if (c?.code) COUPONS[c.code] = c; });
+          const desde = Number(COUPONS.FINDE25?.regalo?.desde);
+          if (Number.isFinite(desde) && desde > 0) {
+            $$('[data-gift-desde]').forEach(el => { el.textContent = formatMoney(desde); });
+          }
+          if (typeof renderCart === 'function') renderCart();
         }
       } catch(e) {}
     })();
@@ -7541,9 +7551,22 @@
       }
     } catch(e) { firstVisitAt = Date.now(); }
 
+    // Día de la semana en Argentina (UTC-3 fijo): 0 = domingo … 6 = sábado
+    const arWeekday = () => new Date(Date.now() - 3 * 60 * 60 * 1000).getUTCDay();
+    const DIA_NOMBRES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const isCouponDayOk = (coupon) =>
+      !(Array.isArray(coupon?.dias) && coupon.dias.length && !coupon.dias.includes(arWeekday()));
+    const couponDaysText = (coupon) => {
+      const d = (coupon?.dias || []).map(Number);
+      if (d.length === 3 && [5, 6, 0].every(x => d.includes(x))) return 'viernes, sábado y domingo';
+      const names = d.map(x => DIA_NOMBRES[x]).filter(Boolean);
+      return names.length > 1 ? names.slice(0, -1).join(', ') + ' y ' + names[names.length - 1] : names.join('');
+    };
+
     const isCouponValid = (coupon) => {
       if (!coupon) return false;
       if (coupon.active === false) return false;
+      if (!isCouponDayOk(coupon)) return false;
       if (coupon.expiresRel && firstVisitAt) {
         if (Date.now() - firstVisitAt > coupon.expiresRel) return false;
       }
@@ -7576,7 +7599,7 @@
     };
 
     const computeDiscount = () => {
-      if (!ACTIVE_COUPON || !CART.hasPrices()) return 0;
+      if (!ACTIVE_COUPON || !CART.hasPrices() || !isCouponValid(ACTIVE_COUPON)) return 0;
       const base = lineSubtotal(ACTIVE_COUPON);
       if (base < (ACTIVE_COUPON.minSubtotal || 0)) return 0;
       if (ACTIVE_COUPON.type === 'percent') return Math.round(base * ACTIVE_COUPON.value / 100);
@@ -7590,10 +7613,34 @@
     const SHIP_TEXT_FREE = 'Gratis';
     const SHIP_TEXT_PAID = 'A cargo del cliente — te contactamos para coordinar';
 
+    // Regalo del cupón: se gana con el total ya descontado >= regalo.desde
+    const activeGift = () => {
+      const g = ACTIVE_COUPON?.regalo;
+      if (!g || !g.texto || !isCouponValid(ACTIVE_COUPON) || !CART.hasPrices()) return null;
+      return g;
+    };
+    const giftEarned = () => {
+      const g = activeGift();
+      return !!g && shipTotal() >= (Number(g.desde) || 0);
+    };
+
     const renderShipping = () => {
       const priced = CART.items.length > 0 && CART.hasPrices();
       const total = shipTotal();
       const free = priced && total >= SHIP.threshold;
+
+      const giftBox = $('#cartGift');
+      if (giftBox) {
+        const g = priced ? activeGift() : null;
+        giftBox.hidden = !g;
+        if (g) {
+          const earned = total >= (Number(g.desde) || 0);
+          giftBox.classList.toggle('is-earned', earned);
+          giftBox.textContent = earned
+            ? `🎁 ¡Te llevás ${g.texto}!`
+            : `🎁 Sumá ${formatMoney((Number(g.desde) || 0) - total)} más y te llevás ${g.texto}`;
+        }
+      }
 
       const box = $('#shipProgress');
       if (box) {
@@ -7890,6 +7937,10 @@
         showCouponMsg('El código no existe', 'err');
         return false;
       }
+      if (c.active !== false && !isCouponDayOk(c)) {
+        showCouponMsg(`Este cupón vale solo ${couponDaysText(c)}`, 'err');
+        return false;
+      }
       if (!isCouponValid(c)) {
         showCouponMsg('El cupón expiró', 'err');
         return false;
@@ -7923,7 +7974,7 @@
       // Después de syncCouponUI, que limpia el mensaje
       showCouponMsg(`¡Listo! ${c.value}% de descuento aplicado`, 'ok');
       // Si aplicó BIENVENIDA10, marcamos el welcome como cerrado para siempre.
-      if (c.code === 'BIENVENIDA10') setWelcomeState('applied');
+      if (c.code === 'BIENVENIDA10' || c.code === 'FINDE25') setWelcomeState('applied');
       return true;
     };
 
@@ -8383,6 +8434,9 @@
           }
           lines.push(`*Descuento:* − ${formatMoney(discount)}`);
           lines.push(`*Total estimado:* ${formatMoney(subtotal - discount)}`);
+        }
+        if (giftEarned()) {
+          lines.push(`*Regalo:* ${activeGift().texto} (${ACTIVE_COUPON.code})`);
         }
       }
       return lines;
@@ -8929,8 +8983,7 @@
       if (!wrap) return;
 
       const FRANJA_DEFAULT = [
-        { imagen: 'assets/banners/09_topstyle_dia_madre.png',   tipo: 'cupon',    titulo: '', subtitulo: '', accion: { tipo: 'cupon', codigo: 'MAMA40OFF'   }, zona: 'franja-cupon', orden: 1, activo: true },
-        { imagen: 'assets/banners/07_topstyle_lanzamiento.png', tipo: 'cupon',    titulo: '', subtitulo: '', accion: { tipo: 'cupon', codigo: 'LANZA35OFF'  }, zona: 'franja-cupon', orden: 2, activo: true },
+        { imagen: '', tipo: 'cupon', titulo: 'FINDE25 · 25% OFF + regalo sorpresa', subtitulo: 'Viernes, sábado y domingo. Regalo en compras desde $150.000.', accion: { tipo: 'cupon', codigo: 'FINDE25' }, zona: 'franja-cupon', orden: 1, activo: true },
       ];
 
       let franjas = FRANJA_DEFAULT.filter(b => b.activo !== false);
@@ -8941,7 +8994,7 @@
           const fromJson = data
             .filter(b => b.zona === 'franja-cupon' && b.activo !== false)
             .sort((a, b) => (a.orden || 99) - (b.orden || 99));
-          if (fromJson.length) franjas = fromJson;
+          franjas = fromJson; // banners.json manda, aunque no tenga franjas activas
         }
       } catch(e) {}
 
